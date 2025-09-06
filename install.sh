@@ -29,7 +29,7 @@ cat << EOF > ~/.local/share/applications/launch-url.desktop
 Type=Application
 Name=URL Launcher
 Exec=$TARGET_LAUNCH_URL_SCRIPT_PATH %u
-MimeType=application/x-internet-shortcut
+MimeType=application/x-mswinurl;application/x-internet-shortcut
 NoDisplay=true
 EOF
 
@@ -54,6 +54,7 @@ update-mime-database ~/.local/share/mime
 
 # Set the default handler
 echo "Setting default handler for .url files..."
+xdg-mime default launch-url.desktop application/x-mswinurl
 xdg-mime default launch-url.desktop application/x-internet-shortcut
 
 # Check if ~/.local/bin is in PATH
